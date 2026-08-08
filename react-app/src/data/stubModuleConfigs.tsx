@@ -1,0 +1,746 @@
+import { IcChart, IcTag, IcWallet, IcRefund, IcCheck, IcBuilding, IcGear, IcHelmet } from '../components/icons';
+import type { StubModule } from './stubModules';
+
+export const stubModules: Record<string, StubModule> = {
+  pricing: {
+    id: 'pricing',
+    icon: <IcChart width={28} height={28} />,
+    title: 'Harga & Tier',
+    desc: 'Price book per varian × tier + qty break, dan assign / verifikasi tier pelanggan.',
+    kpis: [
+      { label: 'SKU Diatur Harga', value: '2.847', hint: '100% coverage', color: 'var(--ok)' },
+      { label: 'Tier Aktif', value: '4', hint: 'Reguler → Platinum', color: 'var(--ink-2)' },
+      { label: 'Rata-rata Margin', value: '27,4%', hint: '+1,2% vs bulan lalu', color: 'var(--ok)' },
+      { label: 'Perlu Review', value: '18', hint: 'margin di bawah target', color: 'var(--warn)' },
+    ],
+    tableTitle: 'Price Book per Tier',
+    tableHint: 'Harga produk berdasarkan tier pelanggan & qty break',
+    cols: [
+      { label: 'Produk', align: 'left' },
+      { label: 'Tier', align: 'left' },
+      { label: 'Harga', align: 'right' },
+      { label: 'Qty Break', align: 'center' },
+      { label: 'Status', align: 'center' },
+    ],
+    rows: [
+      { thumb: '#F59E0B', tag: 'MTL', name: 'Oli Motul 300V 5W-30', meta: 'MTL-300V-5W30', a: 'Platinum', b: 'Rp 165.000', status: 'Aktif', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+      { thumb: '#2F6BEB', tag: 'DID', name: 'Rantai DID VX3 428H', meta: 'DID-VX3-428H', a: 'Gold', b: 'Rp 395.000', status: 'Aktif', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+      { thumb: '#10B981', tag: 'MIC', name: 'Ban Michelin PS2', meta: 'MIC-PS2-9080', a: 'Silver', b: 'Rp 465.000', status: 'Aktif', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+      { thumb: '#E11D48', tag: 'BRM', name: 'Kampas Rem Brembo SA', meta: 'BRM-SA-FR', a: 'Reguler', b: 'Rp 245.000', status: 'Review', statusBg: 'var(--warn-soft)', statusColor: 'var(--warn)' },
+      { thumb: '#7C3AED', tag: 'NGK', name: 'Busi NGK Iridium IX', meta: 'NGK-CPR8EAIX', a: 'Platinum', b: 'Rp 88.000', status: 'Aktif', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+    ],
+    create: {
+      title: 'Aturan Harga Baru',
+      subtitle: 'Tentukan harga khusus untuk kombinasi produk × tier pelanggan tertentu.',
+      saveLabel: 'Simpan Aturan Harga',
+      sections: [
+        {
+          title: 'Cakupan Aturan', hint: 'Produk dan tier yang berlaku', columns: 2,
+          fields: [
+            { label: 'Produk', required: true, type: 'select', value: 'Oli Motul 300V 5W-30' },
+            { label: 'Tier Pelanggan', required: true, type: 'select', value: 'Platinum' },
+          ],
+        },
+        {
+          title: 'Harga & Qty Break', hint: 'Harga per satuan dan diskon jumlah', columns: 2,
+          fields: [
+            { label: 'Harga per Unit', required: true, type: 'money', value: '165.000' },
+            { label: 'Min. Qty Break', type: 'text', value: '12', mono: true },
+            { label: 'Harga Qty Break', type: 'money', value: '155.000' },
+            { label: 'Berlaku Hingga', type: 'text', value: '31 Des 2026' },
+          ],
+        },
+        {
+          title: 'Catatan', hint: 'Opsional', columns: 1,
+          fields: [{ label: 'Catatan Internal', type: 'textarea', value: '', placeholder: 'Cth. Harga khusus reseller area Jawa Timur' }],
+        },
+      ],
+      previewThumb: '#F59E0B', previewTag: 'MTL', previewTitle: 'Oli Motul 300V — Platinum', previewCode: 'MTL-300V-5W30',
+      previewText: 'Harga khusus akan berlaku otomatis saat pelanggan tier Platinum checkout produk ini.',
+      checklist: [
+        { label: 'Produk & tier dipilih', hint: 'Kombinasi valid', done: true },
+        { label: 'Harga di atas harga modal', hint: 'Margin positif terjaga', done: true },
+        { label: 'Qty break masuk akal', hint: 'Diskon bertahap wajar', done: false },
+        { label: 'Tanggal berlaku diisi', hint: 'Opsional tapi disarankan', done: false },
+      ],
+      tip: 'Gunakan qty break untuk mendorong pembelian grosir dari reseller tanpa menurunkan harga eceran.',
+    },
+    detail: {
+      secondaryAction: 'Duplikat Aturan', primaryAction: 'Edit Harga',
+      thumb: '#F59E0B', tag: 'MTL', status: 'Aktif', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)', code: 'PRC-04128',
+      title: 'Oli Motul 300V 5W-30 — Tier Platinum',
+      subtitle: 'Aturan harga khusus untuk pelanggan tier Platinum dengan qty break di 12 unit.',
+      headline: [
+        { label: 'Harga Normal', value: 'Rp 185.000', color: 'var(--ink)' },
+        { label: 'Harga Platinum', value: 'Rp 165.000', color: 'var(--accent)' },
+        { label: 'Margin', value: '27,4%', color: 'var(--ok)' },
+      ],
+      section1Title: 'Riwayat Qty Break', section1Hint: 'Diskon bertahap berdasarkan jumlah beli',
+      section1Cols: [{ label: 'Min. Qty', align: 'left' }, { label: 'Keterangan', align: 'left' }, { label: 'Harga', align: 'right' }, { label: 'Status', align: 'center' }],
+      section1Rows: [
+        { a: '1 unit', b: 'Harga standar tier', c: 'Rp 165.000', cColor: 'var(--ink)', d: 'Aktif', dBg: 'var(--ok-soft)', dColor: 'var(--ok)' },
+        { a: '12 unit', b: 'Diskon grosir kecil', c: 'Rp 155.000', cColor: 'var(--ink)', d: 'Aktif', dBg: 'var(--ok-soft)', dColor: 'var(--ok)' },
+        { a: '48 unit', b: 'Diskon grosir besar', c: 'Rp 148.000', cColor: 'var(--ink)', d: 'Aktif', dBg: 'var(--ok-soft)', dColor: 'var(--ok)' },
+      ],
+      section2Title: 'Riwayat Perubahan',
+      timeline: [
+        { dot: 'var(--ok)', halo: 'var(--ok-soft)', label: 'Aturan diaktifkan', hint: 'oleh Rina Amelia', time: '2 hari lalu' },
+        { dot: 'var(--accent)', halo: 'var(--accent-soft)', label: 'Qty break ditambahkan', hint: 'oleh Rizal Hakim', time: '5 hari lalu' },
+        { dot: 'var(--muted)', halo: 'var(--divider)', label: 'Aturan dibuat', hint: 'oleh Rizal Hakim', time: '14 Jul 2026' },
+      ],
+      summary: [
+        { label: 'Total unit terjual (tier ini)', value: '428', color: 'var(--ink)' },
+        { label: 'Revenue kontribusi', value: 'Rp 70,6jt', color: 'var(--ok)' },
+        { label: 'Pelanggan Platinum aktif', value: '86', color: 'var(--ink)' },
+      ],
+      actions: ['Lihat semua aturan produk ini', 'Bandingkan antar tier', 'Ekspor price book'],
+      meta: [
+        { label: 'Dibuat', value: '14 Jul 2026' },
+        { label: 'Diperbarui', value: '2 hari lalu' },
+        { label: 'Dibuat oleh', value: 'Rizal Hakim' },
+      ],
+    },
+  },
+
+  promo: {
+    id: 'promo',
+    icon: <IcTag width={28} height={28} />,
+    title: 'Promo & Kampanye',
+    desc: 'Kupon, flash sale, bundling, cashback, dan gratis ongkir dalam satu console.',
+    kpis: [
+      { label: 'Promo Aktif', value: '12', hint: '3 berakhir minggu ini', color: 'var(--warn)' },
+      { label: 'Kode Terpakai', value: '1.842', hint: '+22% vs bulan lalu', color: 'var(--ok)' },
+      { label: 'Total Diskon', value: 'Rp 38,4jt', hint: 'bulan ini', color: 'var(--ink-2)' },
+      { label: 'Konversi Promo', value: '18,6%', hint: '+2,1%', color: 'var(--ok)' },
+    ],
+    tableTitle: 'Daftar Promo',
+    tableHint: 'Kupon, flash sale, dan kampanye aktif',
+    cols: [
+      { label: 'Promo', align: 'left' },
+      { label: 'Tipe', align: 'left' },
+      { label: 'Nilai', align: 'right' },
+      { label: 'Terpakai', align: 'center' },
+      { label: 'Status', align: 'center' },
+    ],
+    rows: [
+      { thumb: '#E11D48', tag: 'KTC', name: 'KTC-RACE — Diskon Racing', meta: 'Kupon', a: 'Kupon Kode', b: '15%', status: 'Aktif', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+      { thumb: '#F59E0B', tag: 'FS', name: 'Flash Sale Jumat Berkah', meta: 'Flash Sale', a: 'Flash Sale', b: '30%', status: 'Aktif', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+      { thumb: '#2F6BEB', tag: 'BD', name: 'Bundle Oli + Filter', meta: 'Bundling', a: 'Bundling', b: 'Rp 20.000', status: 'Aktif', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+      { thumb: '#10B981', tag: 'CB', name: 'Cashback GoPay 10%', meta: 'Cashback', a: 'Cashback', b: '10%', status: 'Berakhir', statusBg: 'var(--danger-soft)', statusColor: 'var(--danger)' },
+      { thumb: '#7C3AED', tag: 'FO', name: 'Gratis Ongkir Min. 200rb', meta: 'Ongkir', a: 'Free Ongkir', b: 'Rp 20.000', status: 'Aktif', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+    ],
+    create: {
+      title: 'Promo Baru',
+      subtitle: 'Buat kupon, flash sale, atau kampanye diskon baru untuk storefront.',
+      saveLabel: 'Publikasikan Promo',
+      sections: [
+        {
+          title: 'Informasi Promo', hint: 'Nama dan tipe kampanye', columns: 2,
+          fields: [
+            { label: 'Nama Promo', required: true, type: 'text', value: '', placeholder: 'Cth. Diskon Akhir Bulan' },
+            { label: 'Tipe Promo', required: true, type: 'select', value: 'Kupon Kode' },
+            { label: 'Kode Kupon', type: 'text', value: '', placeholder: 'KTC-XXXX', mono: true },
+            { label: 'Nilai Diskon', required: true, type: 'text', value: '', placeholder: '15% atau Rp 20.000' },
+          ],
+        },
+        {
+          title: 'Periode & Batasan', hint: 'Kapan dan berapa kali bisa dipakai', columns: 2,
+          fields: [
+            { label: 'Mulai', required: true, type: 'text', value: '10 Agu 2026' },
+            { label: 'Berakhir', required: true, type: 'text', value: '17 Agu 2026' },
+            { label: 'Min. Belanja', type: 'money', value: '150.000' },
+            { label: 'Kuota Pemakaian', type: 'text', value: '500', mono: true },
+          ],
+        },
+        {
+          title: 'Deskripsi', hint: 'Ditampilkan di halaman promo', columns: 1,
+          fields: [{ label: 'Deskripsi Promo', type: 'textarea', value: '', placeholder: 'Jelaskan syarat & ketentuan promo ini' }],
+        },
+      ],
+      previewThumb: '#E11D48', previewTag: 'KTC', previewTitle: 'Diskon Akhir Bulan', previewCode: 'KTC-XXXX',
+      previewText: 'Promo akan tampil di halaman checkout dan banner storefront selama periode aktif.',
+      checklist: [
+        { label: 'Nama & kode diisi', hint: 'Kode kupon unik', done: true },
+        { label: 'Nilai diskon valid', hint: 'Tidak melebihi margin produk', done: true },
+        { label: 'Periode ditentukan', hint: 'Tanggal mulai & berakhir', done: false },
+        { label: 'Kuota pemakaian wajar', hint: 'Sesuai budget marketing', done: false },
+      ],
+      tip: 'Batasi kuota pemakaian di awal peluncuran untuk mengontrol dampak ke margin sebelum promo dievaluasi.',
+    },
+    detail: {
+      secondaryAction: 'Jeda Promo', primaryAction: 'Edit Promo',
+      thumb: '#E11D48', tag: 'KTC', status: 'Aktif', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)', code: 'PROMO-1842',
+      title: 'KTC-RACE — Diskon Racing 15%',
+      subtitle: 'Kupon kode untuk kategori Aksesoris & Sparepart Racing, berlaku hingga akhir bulan.',
+      headline: [
+        { label: 'Terpakai', value: '842', color: 'var(--ink)' },
+        { label: 'Revenue Terkontribusi', value: 'Rp 24,6jt', color: 'var(--ok)' },
+        { label: 'Sisa Kuota', value: '158', color: 'var(--warn)' },
+      ],
+      section1Title: 'Penggunaan Terbaru', section1Hint: '5 transaksi terakhir dengan kode ini',
+      section1Cols: [{ label: 'Order', align: 'left' }, { label: 'Pelanggan', align: 'left' }, { label: 'Diskon', align: 'right' }, { label: 'Status', align: 'center' }],
+      section1Rows: [
+        { a: '#KTC-8419', b: 'Rizky Firmansyah', c: '− Rp 100.000', cColor: 'var(--danger)', d: 'Terpakai', dBg: 'var(--ok-soft)', dColor: 'var(--ok)' },
+        { a: '#KTC-8302', b: 'Sari Wulandari', c: '− Rp 45.000', cColor: 'var(--danger)', d: 'Terpakai', dBg: 'var(--ok-soft)', dColor: 'var(--ok)' },
+        { a: '#KTC-8188', b: 'Nadia Putri', c: '− Rp 62.000', cColor: 'var(--danger)', d: 'Terpakai', dBg: 'var(--ok-soft)', dColor: 'var(--ok)' },
+      ],
+      section2Title: 'Riwayat Promo',
+      timeline: [
+        { dot: 'var(--ok)', halo: 'var(--ok-soft)', label: 'Promo diaktifkan', hint: 'Tampil di storefront', time: '1 Agu 2026' },
+        { dot: 'var(--accent)', halo: 'var(--accent-soft)', label: 'Kuota ditambah +200', hint: 'oleh Sinta Amara', time: '3 Agu 2026' },
+        { dot: 'var(--muted)', halo: 'var(--divider)', label: 'Promo dibuat', hint: 'oleh Rizal Hakim', time: '28 Jul 2026' },
+      ],
+      summary: [
+        { label: 'Tipe', value: 'Kupon Kode', color: 'var(--ink)' },
+        { label: 'Nilai diskon', value: '15%', color: 'var(--ink)' },
+        { label: 'Min. belanja', value: 'Rp 150.000', color: 'var(--ink)' },
+        { label: 'Kategori berlaku', value: 'Aksesoris Racing', color: 'var(--ink)' },
+        { label: 'Berakhir', value: '31 Agu 2026', color: 'var(--warn)' },
+      ],
+      actions: ['Perpanjang periode', 'Duplikat ke promo baru', 'Lihat laporan lengkap'],
+      meta: [
+        { label: 'Dibuat', value: '28 Jul 2026' },
+        { label: 'Diperbarui', value: '3 hari lalu' },
+        { label: 'Dibuat oleh', value: 'Rizal Hakim' },
+      ],
+    },
+  },
+
+  wallet: {
+    id: 'wallet',
+    icon: <IcWallet width={28} height={28} />,
+    title: 'Wallet & Saldo',
+    desc: 'Ledger saldo pelanggan, top-up manual, transaksi masuk & keluar.',
+    kpis: [
+      { label: 'Total Saldo Beredar', value: 'Rp 186,4jt', hint: 'di 4.210 wallet', color: 'var(--ink-2)' },
+      { label: 'Top-up Bulan Ini', value: 'Rp 42,8jt', hint: '+11,4%', color: 'var(--ok)' },
+      { label: 'Transaksi Hari Ini', value: '86', hint: '14 top-up, 72 pemakaian', color: 'var(--ink-2)' },
+      { label: 'Saldo Tertahan', value: 'Rp 3,2jt', hint: 'menunggu verifikasi', color: 'var(--warn)' },
+    ],
+    tableTitle: 'Transaksi Wallet',
+    tableHint: 'Riwayat top-up, pemakaian, dan refund saldo',
+    cols: [
+      { label: 'Pelanggan', align: 'left' },
+      { label: 'Tipe', align: 'left' },
+      { label: 'Nominal', align: 'right' },
+      { label: 'Waktu', align: 'center' },
+      { label: 'Status', align: 'center' },
+    ],
+    rows: [
+      { thumb: '#2F6BEB', tag: 'RF', name: 'Rizky Firmansyah', meta: 'VA BCA', a: 'Top-up', b: '+ Rp 500.000', status: 'Berhasil', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+      { thumb: '#10B981', tag: 'DA', name: 'Dimas Ariansyah', meta: 'Order #KTC-8418', a: 'Pemakaian', b: '− Rp 128.000', status: 'Berhasil', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+      { thumb: '#F59E0B', tag: 'SW', name: 'Sari Wulandari', meta: 'Refund #KTC-8073', a: 'Refund', b: '+ Rp 420.000', status: 'Berhasil', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+      { thumb: '#7C3AED', tag: 'AH', name: 'Ahmad Hidayat', meta: 'Transfer Manual', a: 'Top-up', b: '+ Rp 250.000', status: 'Menunggu', statusBg: 'var(--warn-soft)', statusColor: 'var(--warn)' },
+      { thumb: '#DC2626', tag: 'NP', name: 'Nadia Putri', meta: 'Order #KTC-8188', a: 'Pemakaian', b: '− Rp 340.000', status: 'Berhasil', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+    ],
+    create: {
+      title: 'Top-up Saldo Manual',
+      subtitle: 'Tambahkan saldo wallet pelanggan secara manual (verifikasi transfer, kompensasi, dll).',
+      saveLabel: 'Proses Top-up',
+      sections: [
+        {
+          title: 'Pelanggan & Nominal', hint: 'Tujuan dan jumlah top-up', columns: 2,
+          fields: [
+            { label: 'Pelanggan', required: true, type: 'select', value: 'Rizky Firmansyah' },
+            { label: 'Nominal', required: true, type: 'money', value: '500.000' },
+            { label: 'Sumber Dana', type: 'select', value: 'Transfer Manual' },
+            { label: 'Referensi', type: 'text', value: '', placeholder: 'No. bukti transfer', mono: true },
+          ],
+        },
+        {
+          title: 'Catatan', hint: 'Alasan top-up manual', columns: 1,
+          fields: [{ label: 'Catatan', type: 'textarea', value: '', placeholder: 'Cth. Kompensasi keterlambatan pengiriman' }],
+        },
+      ],
+      previewThumb: '#2F6BEB', previewTag: 'RF', previewTitle: 'Rizky Firmansyah', previewCode: 'WAL-04812',
+      previewText: 'Saldo akan langsung bertambah dan tercatat di riwayat transaksi wallet pelanggan.',
+      checklist: [
+        { label: 'Pelanggan dipilih', hint: 'Akun wallet valid', done: true },
+        { label: 'Nominal sesuai bukti', hint: 'Cocokkan dengan mutasi bank', done: false },
+        { label: 'Referensi dilampirkan', hint: 'Untuk audit trail', done: false },
+      ],
+      tip: 'Selalu lampirkan nomor referensi transfer untuk memudahkan rekonsiliasi keuangan bulanan.',
+    },
+    detail: {
+      secondaryAction: 'Cetak Bukti', primaryAction: 'Verifikasi',
+      thumb: '#2F6BEB', tag: 'RF', status: 'Berhasil', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)', code: 'TRX-991284',
+      title: 'Top-up — Rizky Firmansyah',
+      subtitle: 'Top-up saldo via Virtual Account BCA, terverifikasi otomatis oleh payment gateway.',
+      headline: [
+        { label: 'Nominal', value: 'Rp 500.000', color: 'var(--ok)' },
+        { label: 'Saldo Sebelum', value: 'Rp 1,2jt', color: 'var(--ink)' },
+        { label: 'Saldo Sesudah', value: 'Rp 1,7jt', color: 'var(--accent)' },
+      ],
+      section1Title: 'Riwayat Wallet Pelanggan', section1Hint: '5 transaksi terakhir',
+      section1Cols: [{ label: 'Tipe', align: 'left' }, { label: 'Keterangan', align: 'left' }, { label: 'Nominal', align: 'right' }, { label: 'Status', align: 'center' }],
+      section1Rows: [
+        { a: 'Top-up', b: 'VA BCA', c: '+ Rp 500.000', cColor: 'var(--ok)', d: 'Berhasil', dBg: 'var(--ok-soft)', dColor: 'var(--ok)' },
+        { a: 'Pemakaian', b: 'Order #KTC-8210', c: '− Rp 320.000', cColor: 'var(--danger)', d: 'Berhasil', dBg: 'var(--ok-soft)', dColor: 'var(--ok)' },
+        { a: 'Top-up', b: 'GoPay', c: '+ Rp 200.000', cColor: 'var(--ok)', d: 'Berhasil', dBg: 'var(--ok-soft)', dColor: 'var(--ok)' },
+      ],
+      section2Title: 'Log Verifikasi',
+      timeline: [
+        { dot: 'var(--ok)', halo: 'var(--ok-soft)', label: 'Pembayaran dikonfirmasi bank', hint: 'Otomatis via payment gateway', time: '08:42' },
+        { dot: 'var(--accent)', halo: 'var(--accent-soft)', label: 'Saldo ditambahkan ke wallet', hint: 'Sistem', time: '08:42' },
+        { dot: 'var(--muted)', halo: 'var(--divider)', label: 'Permintaan top-up dibuat', hint: 'Rizky Firmansyah', time: '08:38' },
+      ],
+      summary: [
+        { label: 'Metode', value: 'VA BCA', color: 'var(--ink)' },
+        { label: 'Biaya admin', value: 'Rp 0', color: 'var(--ink)' },
+        { label: 'Waktu proses', value: '4 detik', color: 'var(--ink)' },
+      ],
+      actions: ['Lihat profil pelanggan', 'Lihat semua transaksi wallet', 'Ekspor riwayat CSV'],
+      meta: [
+        { label: 'ID Transaksi', value: 'TRX-991284' },
+        { label: 'Diproses', value: '5 Agu 2026, 08:42' },
+      ],
+    },
+  },
+
+  claims: {
+    id: 'claims',
+    icon: <IcRefund width={28} height={28} />,
+    title: 'Klaim Retur & Garansi',
+    desc: 'Adjudikasi klaim, verifikasi foto bukti, dan keputusan retur / refund.',
+    kpis: [
+      { label: 'Klaim Baru', value: '4', hint: 'butuh review', color: 'var(--danger)' },
+      { label: 'Sedang Diproses', value: '9', hint: 'menunggu bukti tambahan', color: 'var(--warn)' },
+      { label: 'Disetujui Bulan Ini', value: '38', hint: 'Rp 12,4jt refund', color: 'var(--ok)' },
+      { label: 'Ditolak Bulan Ini', value: '6', hint: 'tidak sesuai kebijakan', color: 'var(--muted)' },
+    ],
+    tableTitle: 'Daftar Klaim',
+    tableHint: 'Retur, garansi, dan komplain pelanggan',
+    cols: [
+      { label: 'Klaim', align: 'left' },
+      { label: 'Alasan', align: 'left' },
+      { label: 'Nilai', align: 'right' },
+      { label: 'Diajukan', align: 'center' },
+      { label: 'Status', align: 'center' },
+    ],
+    rows: [
+      { thumb: '#E11D48', tag: 'RT', name: '#RT-0231 · Yusuf Maulana', meta: 'Kampas Rem Brembo SA', a: 'Rusak', b: 'Rp 245.000', status: 'Baru', statusBg: 'var(--danger-soft)', statusColor: 'var(--danger)' },
+      { thumb: '#F59E0B', tag: 'RT', name: '#RT-0230 · Citra Amelia', meta: 'Ban FDR Sport XR Evo', a: 'Salah Ukuran', b: 'Rp 210.000', status: 'Diproses', statusBg: 'var(--warn-soft)', statusColor: 'var(--warn)' },
+      { thumb: '#2F6BEB', tag: 'RT', name: '#RT-0229 · Fajar Nugroho', meta: 'Helm KTC Racing GP1', a: 'Tidak Sesuai', b: 'Rp 780.000', status: 'Diproses', statusBg: 'var(--warn-soft)', statusColor: 'var(--warn)' },
+      { thumb: '#10B981', tag: 'RT', name: '#RT-0228 · Bagas Prasetyo', meta: 'Shockbreaker YSS', a: 'Cacat Produksi', b: 'Rp 774.000', status: 'Disetujui', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+      { thumb: '#334155', tag: 'RT', name: '#RT-0227 · Andika Fauzi', meta: 'Oli Motul 300V', a: 'Berubah Pikiran', b: 'Rp 185.000', status: 'Ditolak', statusBg: 'var(--danger-soft)', statusColor: 'var(--danger)' },
+    ],
+    create: {
+      title: 'Klaim Retur Baru',
+      subtitle: 'Catat klaim retur atau garansi baru yang masuk dari pelanggan (WA, email, telepon).',
+      saveLabel: 'Ajukan Klaim',
+      sections: [
+        {
+          title: 'Order & Produk', hint: 'Pesanan yang diklaim', columns: 2,
+          fields: [
+            { label: 'Nomor Order', required: true, type: 'text', value: '', placeholder: '#KTC-XXXX', mono: true },
+            { label: 'Produk', required: true, type: 'select', value: 'Kampas Rem Brembo SA' },
+            { label: 'Alasan Klaim', required: true, type: 'select', value: 'Rusak' },
+            { label: 'Nilai Klaim', type: 'money', value: '245.000' },
+          ],
+        },
+        {
+          title: 'Kronologi', hint: 'Deskripsi masalah dari pelanggan', columns: 1,
+          fields: [{ label: 'Deskripsi', required: true, type: 'textarea', value: '', placeholder: 'Jelaskan kondisi barang & keluhan pelanggan' }],
+        },
+      ],
+      previewThumb: '#E11D48', previewTag: 'RT', previewTitle: 'Klaim Baru', previewCode: 'RT-0232',
+      previewText: 'Tim akan meninjau bukti foto dan kronologi sebelum memutuskan retur/refund.',
+      checklist: [
+        { label: 'Order valid', hint: 'Nomor order ditemukan', done: true },
+        { label: 'Foto bukti dilampirkan', hint: 'Wajib untuk klaim rusak/cacat', done: false },
+        { label: 'Dalam masa garansi', hint: 'Cek kebijakan retur', done: false },
+      ],
+      tip: 'Minta foto/video bukti kerusakan sebelum mengajukan klaim untuk mempercepat proses persetujuan.',
+    },
+    detail: {
+      secondaryAction: 'Tolak Klaim', primaryAction: 'Setujui & Refund',
+      thumb: '#E11D48', tag: 'RT', status: 'Diproses', statusBg: 'var(--warn-soft)', statusColor: 'var(--warn)', code: 'RT-0230',
+      title: 'Klaim Retur — Citra Amelia',
+      subtitle: 'Ban FDR Sport XR Evo dengan alasan salah ukuran, menunggu keputusan tim gudang.',
+      headline: [
+        { label: 'Nilai Klaim', value: 'Rp 210.000', color: 'var(--warn)' },
+        { label: 'Order Terkait', value: '#KTC-8073', color: 'var(--ink)' },
+        { label: 'Usia Klaim', value: '2 hari', color: 'var(--ink)' },
+      ],
+      section1Title: 'Bukti & Detail', section1Hint: 'Item yang diklaim',
+      section1Cols: [{ label: 'Item', align: 'left' }, { label: 'Kondisi', align: 'left' }, { label: 'Nilai', align: 'right' }, { label: 'Verifikasi', align: 'center' }],
+      section1Rows: [
+        { a: 'Ban FDR Sport XR Evo 70/90-14', b: 'Ukuran tidak cocok velg', c: 'Rp 210.000', cColor: 'var(--warn)', d: 'Foto OK', dBg: 'var(--ok-soft)', dColor: 'var(--ok)' },
+      ],
+      section2Title: 'Riwayat Klaim',
+      timeline: [
+        { dot: 'var(--warn)', halo: 'var(--warn-soft)', label: 'Menunggu keputusan tim gudang', hint: 'Sedang diproses', time: '5 Agu 2026' },
+        { dot: 'var(--accent)', halo: 'var(--accent-soft)', label: 'Bukti foto diverifikasi', hint: 'oleh Budi Wijaya', time: '4 Agu 2026' },
+        { dot: 'var(--muted)', halo: 'var(--divider)', label: 'Klaim diajukan pelanggan', hint: 'via WhatsApp CS', time: '3 Agu 2026' },
+      ],
+      summary: [
+        { label: 'Kebijakan retur', value: 'Berlaku (< 7 hari)', color: 'var(--ok)' },
+        { label: 'Metode refund', value: 'Wallet', color: 'var(--ink)' },
+        { label: 'PIC', value: 'Budi Wijaya', color: 'var(--ink)' },
+      ],
+      actions: ['Hubungi pelanggan', 'Lihat order asal', 'Lihat riwayat klaim pelanggan'],
+      meta: [
+        { label: 'Diajukan', value: '3 Agu 2026' },
+        { label: 'Batas SLA', value: '10 Agu 2026' },
+      ],
+    },
+  },
+
+  reviews: {
+    id: 'reviews',
+    icon: <IcCheck width={28} height={28} />,
+    title: 'Review & Rating',
+    desc: 'Setujui, tolak, atau tandai review sebagai unggulan.',
+    kpis: [
+      { label: 'Total Review', value: '8.412', hint: 'sepanjang waktu', color: 'var(--ink-2)' },
+      { label: 'Rating Rata-rata', value: '4,8', hint: 'dari 5,0', color: 'var(--ok)' },
+      { label: 'Menunggu Moderasi', value: '23', hint: 'perlu ditinjau', color: 'var(--warn)' },
+      { label: 'Ditandai Unggulan', value: '142', hint: 'tampil di storefront', color: 'var(--accent)' },
+    ],
+    tableTitle: 'Daftar Review',
+    tableHint: 'Ulasan produk dari pelanggan',
+    cols: [
+      { label: 'Pelanggan', align: 'left' },
+      { label: 'Produk', align: 'left' },
+      { label: 'Rating', align: 'right' },
+      { label: 'Tanggal', align: 'center' },
+      { label: 'Status', align: 'center' },
+    ],
+    rows: [
+      { thumb: '#2F6BEB', tag: 'RD', name: 'Rendra Dwi', meta: '"Mesin jadi halus banget..."', a: 'Motul 300V 5W-30', b: '5,0', status: 'Publik', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+      { thumb: '#10B981', tag: 'AS', name: 'Anisa Salsabila', meta: '"Packing rapi, original..."', a: 'Rantai DID VX3', b: '5,0', status: 'Publik', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+      { thumb: '#F59E0B', tag: 'HP', name: 'Hendra Purnomo', meta: '"Kualitas oke, agak mahal"', a: 'Ban Michelin PS2', b: '4,0', status: 'Publik', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+      { thumb: '#7C3AED', tag: 'MW', name: 'Maya Wijayanti', meta: '"Barang tidak sesuai foto"', a: 'Helm KTC GP1', b: '2,0', status: 'Menunggu', statusBg: 'var(--warn-soft)', statusColor: 'var(--warn)' },
+      { thumb: '#DC2626', tag: 'IK', name: 'Irfan Kurniawan', meta: '"Spam / tidak relevan"', a: 'Busi NGK Iridium', b: '1,0', status: 'Ditolak', statusBg: 'var(--danger-soft)', statusColor: 'var(--danger)' },
+    ],
+    create: {
+      title: 'Tambah Review Manual',
+      subtitle: 'Input review dari channel lain (marketplace, offline) ke sistem.',
+      saveLabel: 'Publikasikan Review',
+      sections: [
+        {
+          title: 'Review', hint: 'Produk dan penilaian', columns: 2,
+          fields: [
+            { label: 'Produk', required: true, type: 'select', value: 'Oli Motul 300V 5W-30' },
+            { label: 'Nama Pelanggan', required: true, type: 'text', value: '' },
+            { label: 'Rating', required: true, type: 'select', value: '5 Bintang' },
+            { label: 'Sumber', type: 'select', value: 'Tokopedia' },
+          ],
+        },
+        {
+          title: 'Isi Ulasan', hint: 'Teks review', columns: 1,
+          fields: [{ label: 'Ulasan', required: true, type: 'textarea', value: '', placeholder: 'Tulis ulasan pelanggan di sini' }],
+        },
+      ],
+      previewThumb: '#F59E0B', previewTag: '★★★★★', previewTitle: 'Review Baru', previewCode: 'REV-08413',
+      previewText: 'Review akan tampil di halaman produk setelah dipublikasikan.',
+      checklist: [
+        { label: 'Produk dipilih', hint: 'Review terkait produk valid', done: true },
+        { label: 'Rating diisi', hint: '1–5 bintang', done: true },
+        { label: 'Sumber dicatat', hint: 'Untuk audit asal review', done: false },
+      ],
+      tip: 'Selalu cantumkan sumber review manual untuk menjaga transparansi dan kepercayaan pelanggan.',
+    },
+    detail: {
+      secondaryAction: 'Tolak', primaryAction: 'Tandai Unggulan',
+      thumb: '#2F6BEB', tag: 'RD', status: 'Publik', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)', code: 'REV-08128',
+      title: 'Review — Rendra Dwi',
+      subtitle: 'Ulasan 5 bintang untuk Oli Motul 300V 5W-30, ditandai sebagai verified purchase.',
+      headline: [
+        { label: 'Rating', value: '5,0', color: 'var(--ok)' },
+        { label: 'Helpful Votes', value: '42', color: 'var(--ink)' },
+        { label: 'Reported', value: '0', color: 'var(--ink)' },
+      ],
+      section1Title: 'Isi Review', section1Hint: 'Teks lengkap ulasan',
+      section1Cols: [{ label: 'Produk', align: 'left' }, { label: 'Ulasan', align: 'left' }, { label: 'Rating', align: 'right' }, { label: 'Status', align: 'center' }],
+      section1Rows: [
+        { a: 'Motul 300V 5W-30', b: 'Mesin jadi halus banget, worth it buat harian.', c: '5,0', cColor: 'var(--ok)', d: 'Verified', dBg: 'var(--ok-soft)', dColor: 'var(--ok)' },
+      ],
+      section2Title: 'Riwayat Moderasi',
+      timeline: [
+        { dot: 'var(--ok)', halo: 'var(--ok-soft)', label: 'Review dipublikasikan', hint: 'Otomatis (rating ≥ 4)', time: '2 hari lalu' },
+        { dot: 'var(--muted)', halo: 'var(--divider)', label: 'Review dikirim pelanggan', hint: 'Setelah order selesai', time: '2 hari lalu' },
+      ],
+      summary: [
+        { label: 'Produk', value: 'Motul 300V 5W-30', color: 'var(--ink)' },
+        { label: 'Order terkait', value: '#KTC-7655', color: 'var(--ink)' },
+        { label: 'Verified purchase', value: 'Ya', color: 'var(--ok)' },
+      ],
+      actions: ['Balas review', 'Lihat profil pelanggan', 'Lihat produk terkait'],
+      meta: [
+        { label: 'Dikirim', value: '5 Agu 2026' },
+        { label: 'Dipublikasikan', value: '5 Agu 2026' },
+      ],
+    },
+  },
+
+  blog: {
+    id: 'blog',
+    icon: <IcBuilding width={28} height={28} />,
+    title: 'Blog & Racing News',
+    desc: 'Editor artikel racing news, promo blog, dan panduan sparepart.',
+    kpis: [
+      { label: 'Total Artikel', value: '186', hint: '142 published', color: 'var(--ink-2)' },
+      { label: 'Draft', value: '8', hint: 'belum dipublikasikan', color: 'var(--warn)' },
+      { label: 'Published Bulan Ini', value: '14', hint: '+4 vs bulan lalu', color: 'var(--ok)' },
+      { label: 'Total Pembaca', value: '284rb', hint: 'sepanjang waktu', color: 'var(--ink-2)' },
+    ],
+    tableTitle: 'Daftar Artikel',
+    tableHint: 'Racing news, tips, dan panduan sparepart',
+    cols: [
+      { label: 'Artikel', align: 'left' },
+      { label: 'Kategori', align: 'left' },
+      { label: 'Pembaca', align: 'right' },
+      { label: 'Tanggal', align: 'center' },
+      { label: 'Status', align: 'center' },
+    ],
+    rows: [
+      { thumb: '#2F6BEB', tag: 'RN', name: '5 Tanda Rantai Motor Harus Diganti', meta: 'racing-news', a: 'Perawatan', b: '12.4rb', status: 'Published', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+      { thumb: '#10B981', tag: 'TP', name: 'Panduan Pilih Oli Sesuai Motor', meta: 'tips-panduan', a: 'Panduan', b: '18.2rb', status: 'Published', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+      { thumb: '#F59E0B', tag: 'EV', name: 'Rekap Kejuaraan Road Race 2026', meta: 'event', a: 'Event', b: '9.6rb', status: 'Published', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+      { thumb: '#7C3AED', tag: 'RV', name: 'Review Ban Michelin Pilot Street 2', meta: 'review', a: 'Review Produk', b: '—', status: 'Draft', statusBg: 'var(--warn-soft)', statusColor: 'var(--warn)' },
+      { thumb: '#DC2626', tag: 'PR', name: 'Promo Merdeka: Diskon Sparepart 17%', meta: 'promo', a: 'Promo', b: '—', status: 'Terjadwal', statusBg: 'var(--accent-soft)', statusColor: 'var(--accent)' },
+    ],
+    create: {
+      title: 'Artikel Baru',
+      subtitle: 'Tulis artikel racing news, tips, atau panduan baru untuk blog.',
+      saveLabel: 'Publikasikan Artikel',
+      sections: [
+        {
+          title: 'Informasi Artikel', hint: 'Judul dan kategori', columns: 2,
+          fields: [
+            { label: 'Judul Artikel', required: true, type: 'text', value: '', placeholder: 'Cth. Tips Merawat Rantai Motor' },
+            { label: 'Kategori', required: true, type: 'select', value: 'Perawatan' },
+            { label: 'Slug URL', type: 'text', value: '', mono: true },
+            { label: 'Gambar Cover', type: 'select', value: 'Pilih gambar…' },
+          ],
+        },
+        {
+          title: 'Konten', hint: 'Isi artikel lengkap', columns: 1,
+          fields: [{ label: 'Isi Artikel', required: true, type: 'textarea', value: '', placeholder: 'Tulis konten artikel di sini…' }],
+        },
+      ],
+      previewThumb: '#2F6BEB', previewTag: 'RN', previewTitle: 'Artikel Baru', previewCode: 'blog/artikel-baru',
+      previewText: 'Artikel akan tampil di halaman Racing News setelah dipublikasikan.',
+      checklist: [
+        { label: 'Judul & kategori diisi', hint: 'Wajib', done: true },
+        { label: 'Cover image diunggah', hint: 'Rasio 16:9 disarankan', done: false },
+        { label: 'Konten minimal 300 kata', hint: 'Untuk SEO lebih baik', done: false },
+      ],
+      tip: 'Artikel dengan panduan praktis (how-to) biasanya mendapat traffic dan share terbanyak.',
+    },
+    detail: {
+      secondaryAction: 'Jadikan Draft', primaryAction: 'Edit Artikel',
+      thumb: '#2F6BEB', tag: 'RN', status: 'Published', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)', code: 'BLOG-0186',
+      title: '5 Tanda Rantai Motor Harus Diganti',
+      subtitle: 'Artikel panduan perawatan yang membahas ciri-ciri rantai motor aus dan waktu ideal penggantian.',
+      headline: [
+        { label: 'Pembaca', value: '12.4rb', color: 'var(--ink)' },
+        { label: 'Rata-rata Baca', value: '3:42', color: 'var(--ink)' },
+        { label: 'Share', value: '284', color: 'var(--accent)' },
+      ],
+      section1Title: 'Performa Artikel', section1Hint: '7 hari terakhir',
+      section1Cols: [{ label: 'Tanggal', align: 'left' }, { label: 'Sumber', align: 'left' }, { label: 'Pembaca', align: 'right' }, { label: 'Tren', align: 'center' }],
+      section1Rows: [
+        { a: '5 Agu 2026', b: 'Organic Search', c: '842', cColor: 'var(--ink)', d: '+12%', dBg: 'var(--ok-soft)', dColor: 'var(--ok)' },
+        { a: '4 Agu 2026', b: 'Instagram', c: '624', cColor: 'var(--ink)', d: '+8%', dBg: 'var(--ok-soft)', dColor: 'var(--ok)' },
+        { a: '3 Agu 2026', b: 'Direct', c: '318', cColor: 'var(--ink)' },
+      ],
+      section2Title: 'Riwayat Publikasi',
+      timeline: [
+        { dot: 'var(--ok)', halo: 'var(--ok-soft)', label: 'Artikel dipublikasikan', hint: 'oleh Dian Novita', time: '3 hari lalu' },
+        { dot: 'var(--accent)', halo: 'var(--accent-soft)', label: 'Direview editor', hint: 'oleh Rina Puspita', time: '4 hari lalu' },
+        { dot: 'var(--muted)', halo: 'var(--divider)', label: 'Draft dibuat', hint: 'oleh Dian Novita', time: '5 hari lalu' },
+      ],
+      summary: [
+        { label: 'Kategori', value: 'Perawatan', color: 'var(--ink)' },
+        { label: 'Penulis', value: 'Dian Novita', color: 'var(--ink)' },
+        { label: 'Waktu baca', value: '4 menit', color: 'var(--ink)' },
+      ],
+      actions: ['Lihat di storefront', 'Duplikat artikel', 'Lihat analytics lengkap'],
+      meta: [
+        { label: 'Dipublikasikan', value: '2 Agu 2026' },
+        { label: 'Diperbarui', value: '3 hari lalu' },
+      ],
+    },
+  },
+
+  loyalty: {
+    id: 'loyalty',
+    icon: <IcGear width={28} height={28} />,
+    title: 'Loyalti & Referral',
+    desc: 'Atur poin per rupiah, ambang tier, dan kode referral.',
+    kpis: [
+      { label: 'Member Aktif', value: '12.480', hint: 'punya poin > 0', color: 'var(--ink-2)' },
+      { label: 'Poin Beredar', value: '2,4jt', hint: '≈ Rp 240jt voucher', color: 'var(--ink-2)' },
+      { label: 'Referral Bulan Ini', value: '186', hint: '+22 orang', color: 'var(--ok)' },
+      { label: 'Redeem Bulan Ini', value: '842', hint: 'poin ditukar', color: 'var(--ink-2)' },
+    ],
+    tableTitle: 'Aktivitas Loyalti',
+    tableHint: 'Perolehan poin, redeem, dan referral terbaru',
+    cols: [
+      { label: 'Pelanggan', align: 'left' },
+      { label: 'Aktivitas', align: 'left' },
+      { label: 'Poin', align: 'right' },
+      { label: 'Tanggal', align: 'center' },
+      { label: 'Status', align: 'center' },
+    ],
+    rows: [
+      { thumb: '#7C3AED', tag: 'RF', name: 'Rizky Firmansyah', meta: 'Order #KTC-8419', a: 'Perolehan Poin', b: '+287', status: 'Berhasil', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+      { thumb: '#2F6BEB', tag: 'SW', name: 'Sari Wulandari', meta: 'Referral kode SARI25', a: 'Bonus Referral', b: '+500', status: 'Berhasil', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+      { thumb: '#10B981', tag: 'BP', name: 'Bagas Prasetyo', meta: 'Tukar voucher Rp 50rb', a: 'Redeem', b: '-500', status: 'Berhasil', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+      { thumb: '#F59E0B', tag: 'NP', name: 'Nadia Putri', meta: 'Naik tier Gold', a: 'Bonus Tier', b: '+1.000', status: 'Berhasil', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+      { thumb: '#DC2626', tag: 'AH', name: 'Ahmad Hidayat', meta: 'Order dibatalkan', a: 'Poin Ditarik', b: '-34', status: 'Berhasil', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+    ],
+    create: {
+      title: 'Aturan Loyalti Baru',
+      subtitle: 'Tentukan cara perolehan poin baru atau kode referral khusus.',
+      saveLabel: 'Simpan Aturan',
+      sections: [
+        {
+          title: 'Tipe Aturan', hint: 'Poin atau referral', columns: 2,
+          fields: [
+            { label: 'Tipe', required: true, type: 'select', value: 'Perolehan Poin' },
+            { label: 'Nama Aturan', required: true, type: 'text', value: '', placeholder: 'Cth. Bonus Ulang Tahun' },
+            { label: 'Poin per Rp 10.000', type: 'text', value: '10', mono: true },
+            { label: 'Berlaku untuk Tier', type: 'select', value: 'Semua Tier' },
+          ],
+        },
+        {
+          title: 'Catatan', hint: 'Opsional', columns: 1,
+          fields: [{ label: 'Catatan', type: 'textarea', value: '', placeholder: 'Deskripsi tambahan aturan ini' }],
+        },
+      ],
+      previewThumb: '#7C3AED', previewTag: 'PTS', previewTitle: 'Aturan Poin Baru', previewCode: 'LOY-XXXX',
+      previewText: 'Aturan akan berlaku otomatis untuk transaksi berikutnya sesuai kriteria yang ditentukan.',
+      checklist: [
+        { label: 'Tipe aturan dipilih', hint: 'Poin / referral / tier', done: true },
+        { label: 'Nilai poin wajar', hint: 'Sesuai budget program', done: false },
+        { label: 'Target tier ditentukan', hint: 'Semua atau tier tertentu', done: false },
+      ],
+      tip: 'Program referral dengan bonus dua arah (pemberi & penerima kode) biasanya punya konversi lebih tinggi.',
+    },
+    detail: {
+      secondaryAction: 'Nonaktifkan', primaryAction: 'Edit Aturan',
+      thumb: '#7C3AED', tag: 'RF', status: 'Aktif', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)', code: 'LOY-04812',
+      title: 'Perolehan Poin — Rizky Firmansyah',
+      subtitle: 'Poin diperoleh otomatis dari transaksi order #KTC-8419 sebesar 10 poin per Rp 10.000.',
+      headline: [
+        { label: 'Poin Diperoleh', value: '+287', color: 'var(--ok)' },
+        { label: 'Total Poin', value: '4.284', color: 'var(--accent)' },
+        { label: 'Tier Saat Ini', value: 'Gold', color: 'var(--warn)' },
+      ],
+      section1Title: 'Rincian Perolehan', section1Hint: 'Dari transaksi terkait',
+      section1Cols: [{ label: 'Order', align: 'left' }, { label: 'Nominal', align: 'left' }, { label: 'Poin', align: 'right' }, { label: 'Status', align: 'center' }],
+      section1Rows: [
+        { a: '#KTC-8419', b: 'Rp 2.870.000', c: '+287', cColor: 'var(--ok)', d: 'Berhasil', dBg: 'var(--ok-soft)', dColor: 'var(--ok)' },
+      ],
+      section2Title: 'Riwayat Poin',
+      timeline: [
+        { dot: 'var(--ok)', halo: 'var(--ok-soft)', label: 'Poin ditambahkan', hint: 'Otomatis setelah order selesai', time: '5 Agu 2026' },
+        { dot: 'var(--muted)', halo: 'var(--divider)', label: 'Order dibuat', hint: '#KTC-8419', time: '5 Agu 2026' },
+      ],
+      summary: [
+        { label: 'Rasio poin', value: '10 poin / Rp10rb', color: 'var(--ink)' },
+        { label: 'Progress ke Platinum', value: '78%', color: 'var(--accent)' },
+        { label: 'Estimasi kadaluarsa', value: '5 Agu 2027', color: 'var(--muted)' },
+      ],
+      actions: ['Lihat profil pelanggan', 'Lihat semua aturan poin', 'Ekspor riwayat poin'],
+      meta: [
+        { label: 'Diperoleh', value: '5 Agu 2026' },
+        { label: 'Sumber', value: 'Transaksi Order' },
+      ],
+    },
+  },
+
+  chat: {
+    id: 'chat',
+    icon: <IcHelmet width={28} height={28} />,
+    title: 'Live Chat',
+    desc: 'Live chat multichannel — WhatsApp, in-app, dan email.',
+    kpis: [
+      { label: 'Chat Aktif', value: '3', hint: 'sedang berlangsung', color: 'var(--accent)' },
+      { label: 'Menunggu Respon', value: '7', hint: 'perlu ditindaklanjuti', color: 'var(--danger)' },
+      { label: 'Rata-rata Respon', value: '2m 14d', hint: '-18d vs kemarin', color: 'var(--ok)' },
+      { label: 'CSAT', value: '96%', hint: 'dari 284 rating', color: 'var(--ok)' },
+    ],
+    tableTitle: 'Percakapan',
+    tableHint: 'Chat masuk dari semua channel',
+    cols: [
+      { label: 'Pelanggan', align: 'left' },
+      { label: 'Channel', align: 'left' },
+      { label: 'Terakhir', align: 'right' },
+      { label: 'Agen', align: 'center' },
+      { label: 'Status', align: 'center' },
+    ],
+    rows: [
+      { thumb: '#25D366', tag: 'RF', name: 'Rizky Firmansyah', meta: 'Tanya status pengiriman', a: 'WhatsApp', b: '2 mnt lalu', status: 'Aktif', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+      { thumb: '#2F6BEB', tag: 'DA', name: 'Dimas Ariansyah', meta: 'Tanya kompatibilitas produk', a: 'In-app', b: '8 mnt lalu', status: 'Menunggu', statusBg: 'var(--danger-soft)', statusColor: 'var(--danger)' },
+      { thumb: '#F59E0B', tag: 'SW', name: 'Sari Wulandari', meta: 'Komplain pesanan telat', a: 'Email', b: '24 mnt lalu', status: 'Aktif', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)' },
+      { thumb: '#7C3AED', tag: 'AH', name: 'Ahmad Hidayat', meta: 'Minta invoice ulang', a: 'WhatsApp', b: '1 jam lalu', status: 'Selesai', statusBg: 'var(--surface-2)', statusColor: 'var(--muted)' },
+      { thumb: '#DC2626', tag: 'NP', name: 'Nadia Putri', meta: 'Tanya cara retur', a: 'In-app', b: '2 jam lalu', status: 'Menunggu', statusBg: 'var(--danger-soft)', statusColor: 'var(--danger)' },
+    ],
+    create: {
+      title: 'Mulai Percakapan Baru',
+      subtitle: 'Kirim pesan proaktif ke pelanggan melalui WhatsApp atau email.',
+      saveLabel: 'Kirim Pesan',
+      sections: [
+        {
+          title: 'Penerima', hint: 'Pelanggan dan channel', columns: 2,
+          fields: [
+            { label: 'Pelanggan', required: true, type: 'select', value: 'Rizky Firmansyah' },
+            { label: 'Channel', required: true, type: 'select', value: 'WhatsApp' },
+          ],
+        },
+        {
+          title: 'Pesan', hint: 'Isi pesan yang dikirim', columns: 1,
+          fields: [{ label: 'Pesan', required: true, type: 'textarea', value: '', placeholder: 'Tulis pesan untuk pelanggan…' }],
+        },
+      ],
+      previewThumb: '#25D366', previewTag: 'WA', previewTitle: 'Pesan Baru', previewCode: 'CHAT-XXXX',
+      previewText: 'Pesan akan dikirim langsung ke channel pilihan dan memulai thread percakapan baru.',
+      checklist: [
+        { label: 'Pelanggan dipilih', hint: 'Kontak valid', done: true },
+        { label: 'Channel tersedia', hint: 'Pelanggan aktif di channel ini', done: false },
+        { label: 'Pesan sopan & jelas', hint: 'Sesuai SOP CS', done: false },
+      ],
+      tip: 'Gunakan template pesan untuk kasus umum (status order, retur) agar respon lebih cepat dan konsisten.',
+    },
+    detail: {
+      secondaryAction: 'Tutup Chat', primaryAction: 'Balas',
+      thumb: '#25D366', tag: 'RF', status: 'Aktif', statusBg: 'var(--ok-soft)', statusColor: 'var(--ok)', code: 'CHAT-08419',
+      title: 'Percakapan — Rizky Firmansyah',
+      subtitle: 'Pelanggan menanyakan status pengiriman order #KTC-8419 via WhatsApp.',
+      headline: [
+        { label: 'Channel', value: 'WhatsApp', color: 'var(--ok)' },
+        { label: 'Durasi', value: '18 menit', color: 'var(--ink)' },
+        { label: 'Pesan', value: '12', color: 'var(--ink)' },
+      ],
+      section1Title: 'Ringkasan Percakapan', section1Hint: 'Poin penting dari chat',
+      section1Cols: [{ label: 'Waktu', align: 'left' }, { label: 'Isi', align: 'left' }, { label: 'Pengirim', align: 'right' }, { label: 'Status', align: 'center' }],
+      section1Rows: [
+        { a: '08:40', b: 'Kak, pesanan saya #KTC-8419 udah dikirim belum ya?', c: 'Pelanggan', cColor: 'var(--ink)' },
+        { a: '08:42', b: 'Sudah kak, resi JT8842914 via J&T Express', c: 'Agen CS', cColor: 'var(--accent)' },
+      ],
+      section2Title: 'Riwayat Chat',
+      timeline: [
+        { dot: 'var(--ok)', halo: 'var(--ok-soft)', label: 'Chat dibalas agen', hint: 'oleh Dian Novita', time: '08:42' },
+        { dot: 'var(--muted)', halo: 'var(--divider)', label: 'Chat masuk', hint: 'via WhatsApp', time: '08:40' },
+      ],
+      summary: [
+        { label: 'Order terkait', value: '#KTC-8419', color: 'var(--ink)' },
+        { label: 'Agen', value: 'Dian Novita', color: 'var(--ink)' },
+        { label: 'SLA respon', value: '2 menit', color: 'var(--ok)' },
+      ],
+      actions: ['Lihat order terkait', 'Lihat profil pelanggan', 'Transfer ke agen lain'],
+      meta: [
+        { label: 'Dimulai', value: '5 Agu 2026, 08:40' },
+        { label: 'Channel', value: 'WhatsApp Business' },
+      ],
+    },
+  },
+};
+
+export function getStubModule(id: string) {
+  return stubModules[id];
+}
